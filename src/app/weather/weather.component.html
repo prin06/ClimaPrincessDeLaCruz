@@ -1,0 +1,36 @@
+<div class="weather-section" *ngIf="pronosticoPorHora.length > 0">
+  
+  <p *ngIf="loading" style="color: #ff69b4; font-weight: bold; text-align: center;">
+    📍 Refinando ubicación con alta precisión...
+  </p>
+
+  <h3 class="weather-title">Pronóstico del Tiempo</h3>
+
+  <div class="location-box">
+    <div class="location-text">
+      <p><strong>📍 Tu Ubicación Actual:</strong></p>
+      <span>
+        Lat: {{ (latitude || 0) | number:'1.2-2' }} | 
+        Lon: {{ (longitude || 0) | number:'1.2-2' }}
+      </span>
+    </div>
+  </div>
+
+  <div class="weather-cards-container">
+    <div class="mini-card-split" *ngFor="let item of pronosticoPorHora">
+      
+      <div class="card-image" [style.background-image]="'url(' + item.imagen + ')'">
+        <span class="hour-tag">{{ item.hora }}</span>
+      </div>
+
+      <div class="card-info">
+        <p class="temp-display">{{ item.temp }}°</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div *ngIf="pronosticoPorHora.length === 0 && !loading" class="card-empty" style="text-align: center; padding: 20px;">
+  <p>🌸 Esperando señal del GPS o permiso de ubicación...</p>
+</div>
